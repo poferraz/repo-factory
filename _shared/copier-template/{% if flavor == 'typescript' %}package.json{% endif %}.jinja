@@ -1,0 +1,23 @@
+{
+  "name": "{{ package_name }}",
+  "version": "{{ initial_version }}",
+  "description": "{{ description }}",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    {% for tag in topics_csv.split(',') %}"{{ tag.strip() }}"{% if not loop.last %}, {% endif %}{% endfor %}
+  ],
+  "author": "{{ author_name }}",
+  "license": "{{ license_type }}",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/{{ owner }}/{{ repo_slug }}.git"
+  },
+  "homepage": "https://github.com/{{ owner }}/{{ repo_slug }}#readme",
+  "bugs": {
+    "url": "https://github.com/{{ owner }}/{{ repo_slug }}/issues"
+  }
+}

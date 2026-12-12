@@ -1,0 +1,8 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+{% for k, v in _copier_answers.items() -%}
+{% if k == '_src_path' and '/.agents/skills/' in (v | string) -%}
+_src_path: "~/.agents/skills/{{ (v | string).split('/.agents/skills/', 1)[1] }}"
+{% else -%}
+{{ {k: v} | to_nice_yaml -}}
+{% endif -%}
+{% endfor -%}

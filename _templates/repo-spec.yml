@@ -1,0 +1,18 @@
+# Copy to runs/<repo_slug>/repo-spec.yml and fill every value before Stage 02.
+owner: poferraz
+repo_slug: my-new-repo
+display_name: My New Repo
+tagline: Concrete one-line benefit in plain English.
+description: Standardized repository description under 160 characters for GitHub search.
+flavor: agent-skill          # agent-skill | polyglot | typescript | python
+brand_preset: swiss-proof    # swiss-proof | avionics | archival-etching
+license_type: MIT            # MIT | Apache-2.0
+author_name: Paulo Ferraz
+year: "2026"
+initial_version: "0.1.0"
+package_name: my-new-repo
+topics_csv: ai-agents,developer-tools,automation,open-source,github
+enable_oidc_publish: false
+enable_ghcr: false
+visibility: public           # public | private
+target_dir: ../my-new-repo   # relative or explicit path chosen with user

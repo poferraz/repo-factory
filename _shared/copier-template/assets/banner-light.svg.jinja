@@ -1,0 +1,33 @@
+{% if brand_preset == 'avionics' -%}
+{% set bg = '#F4F6F8' %}{% set border = '#CBD5E1' %}{% set ink = '#111820' %}{% set muted = '#4A5563' %}{% set accent = '#B45309' %}{% set label = 'INSTRUMENT SPEC // V' ~ initial_version -%}
+{% elif brand_preset == 'archival-etching' -%}
+{% set bg = '#F7F4EC' %}{% set border = '#D6CFC2' %}{% set ink = '#171614' %}{% set muted = '#5A554C' %}{% set accent = '#B83B2A' %}{% set label = 'ARCHIVAL PLATE // V' ~ initial_version -%}
+{% else -%}
+{% set bg = '#FAFAFA' %}{% set border = '#D4D4D8' %}{% set ink = '#121212' %}{% set muted = '#525252' %}{% set accent = '#C81E1E' %}{% set label = 'PROOF SHEET // V' ~ initial_version -%}
+{% endif -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title-light desc-light">
+  <title id="title-light">{{ display_name }} — Light Banner</title>
+  <desc id="desc-light">{{ tagline }}</desc>
+  <defs>
+    <style>
+      .sans { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="8" fill="{{ bg }}" stroke="{{ border }}" stroke-width="1"/>
+  <line x1="1" y1="48" x2="1199" y2="48" stroke="{{ border }}" stroke-width="1"/>
+
+  <text x="36" y="29" class="mono" font-size="12" font-weight="700" letter-spacing="1.4" fill="{{ muted }}">{{ label }}</text>
+  <text x="900" y="29" text-anchor="end" class="mono" font-size="12" font-weight="600" letter-spacing="1.2" fill="{{ muted }}">{{ owner }} / {{ repo_slug }}</text>
+  <rect x="920" y="12" width="244" height="24" rx="3" fill="none" stroke="{{ accent }}" stroke-width="1.25"/>
+  <text x="1042" y="28" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="{{ accent }}">{{ flavor | upper }} · {{ license_type | upper }}</text>
+
+  <text x="36" y="106" class="mono" font-size="12" font-weight="700" letter-spacing="1.5" fill="{{ accent }}">STANDARDIZED REPOSITORY</text>
+  <text x="36" y="168" class="sans" font-size="50" font-weight="800" letter-spacing="-1.2" fill="{{ ink }}">{{ display_name }}</text>
+  <text x="36" y="216" class="sans" font-size="20" font-weight="500" fill="{{ muted }}">{{ tagline }}</text>
+
+  <line x1="36" y1="264" x2="1164" y2="264" stroke="{{ border }}" stroke-width="1"/>
+  <text x="36" y="308" class="mono" font-size="13" font-weight="600" letter-spacing="0.8" fill="{{ muted }}">SEMVER RELEASES: RELEASE-PLEASE · SECURITY: OPENSSF SCORECARD · HEALTH: VERIFIED</text>
+  <text x="1164" y="308" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="{{ accent }}">v{{ initial_version }}</text>
+</svg>

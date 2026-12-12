@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "{{ package_name }}"
+version = "{{ initial_version }}"
+description = "{{ description }}"
+readme = "README.md"
+license = { text = "{{ license_type }}" }
+requires-python = ">=3.11"
+authors = [{ name = "{{ author_name }}" }]
+keywords = [{% for tag in topics_csv.split(',') %}"{{ tag.strip() }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/{{ owner }}/{{ repo_slug }}"
+Repository = "https://github.com/{{ owner }}/{{ repo_slug }}"
+Issues = "https://github.com/{{ owner }}/{{ repo_slug }}/issues"

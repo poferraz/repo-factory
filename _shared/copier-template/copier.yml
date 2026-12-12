@@ -1,0 +1,85 @@
+_min_copier_version: "9.0.0"
+_answers_file: .copier-answers.yml
+
+owner:
+  type: str
+  help: GitHub username or organization
+  default: poferraz
+
+repo_slug:
+  type: str
+  help: Repository slug (lowercase kebab-case)
+
+display_name:
+  type: str
+  help: Human-readable project display name
+
+tagline:
+  type: str
+  help: Crisp one-line value proposition
+
+description:
+  type: str
+  help: GitHub repository description (under 160 characters)
+
+flavor:
+  type: str
+  help: Repository stack flavor
+  choices:
+    - agent-skill
+    - polyglot
+    - typescript
+    - python
+  default: agent-skill
+
+brand_preset:
+  type: str
+  help: Visual palette preset for light/dark SVGs and social preview
+  choices:
+    - swiss-proof
+    - avionics
+    - archival-etching
+  default: swiss-proof
+
+license_type:
+  type: str
+  help: Open-source license
+  choices:
+    - MIT
+    - Apache-2.0
+  default: MIT
+
+author_name:
+  type: str
+  help: Copyright holder name
+  default: Paulo Ferraz
+
+year:
+  type: str
+  help: Copyright year
+  default: "2026"
+
+initial_version:
+  type: str
+  help: Starting SemVer version
+  default: "0.1.0"
+
+package_name:
+  type: str
+  help: Package or skill identifier
+  default: "{{ repo_slug }}"
+
+topics_csv:
+  type: str
+  help: 5 to 10 comma-separated GitHub topic tags (lowercase kebab-case)
+  default: "ai-agents,developer-tools,automation,open-source,github"
+
+enable_oidc_publish:
+  type: bool
+  help: Add OIDC trusted publishing job (npm or PyPI) to release-please workflow
+  default: false
+
+enable_ghcr:
+  type: bool
+  help: Add GHCR container build-and-push job to release-please workflow
+  default: false

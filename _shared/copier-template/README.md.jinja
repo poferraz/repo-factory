@@ -1,0 +1,70 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="{{ display_name }}" src="assets/banner-light.svg">
+</picture>
+
+[![CI](https://github.com/{{ owner }}/{{ repo_slug }}/actions/workflows/ci.yml/badge.svg)](https://github.com/{{ owner }}/{{ repo_slug }}/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/{{ owner }}/{{ repo_slug }}/badge)](https://scorecard.dev/viewer/?uri=github.com/{{ owner }}/{{ repo_slug }})
+[![License: {{ license_type }}](https://img.shields.io/badge/license-{{ license_type | replace('-', '--') }}-blue.svg)](LICENSE)
+
+**{{ tagline }}**
+
+{{ description }}
+
+---
+
+## Quickstart
+
+{% if flavor == 'agent-skill' -%}
+### Install via Skills CLI
+
+```bash
+npx skills add {{ owner }}/{{ repo_slug }}
+```
+
+### Direct Clone (Antigravity, Codex, Gemini CLI, Claude Code)
+
+```bash
+# Antigravity, Codex, Gemini CLI
+git clone https://github.com/{{ owner }}/{{ repo_slug }}.git ~/.agents/skills/{{ package_name }}
+
+# Claude Code
+git clone https://github.com/{{ owner }}/{{ repo_slug }}.git ~/.claude/skills/{{ package_name }}
+```
+{% elif flavor == 'typescript' -%}
+```bash
+npm install {{ package_name }}
+```
+{% elif flavor == 'python' -%}
+```bash
+uv add {{ package_name }}
+# or
+pip install {{ package_name }}
+```
+{% else -%}
+```bash
+git clone https://github.com/{{ owner }}/{{ repo_slug }}.git
+cd {{ repo_slug }}
+```
+{% endif %}
+
+---
+
+## Repository Structure
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Local development and Conventional Commits workflow
+- [SECURITY.md](SECURITY.md) — Private vulnerability reporting
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Community standards
+- [docs/README.md](docs/README.md) — Documentation index
+- [.github/workflows/](.github/workflows/ci.yml) — CI, `release-please` SemVer releases, and OpenSSF Scorecard
+
+---
+
+## Releases
+
+Versioning and changelogs are automated with [release-please](release-please-config.json) using [Conventional Commits](https://www.conventionalcommits.org/).
+
+## License
+
+[{{ license_type }}](LICENSE) © {{ year }} {{ author_name }}
